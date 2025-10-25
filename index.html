@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦁 Sphinx Protocol - Ancient Puzzles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Optimized Animated Background Layers -->
+  <canvas id="particle-canvas" class="particle-canvas"></canvas>
+  <div id="sphinx-container" class="sphinx-container"></div>
+  <div id="hieroglyph-container" class="hieroglyph-container"></div>
+
+  <!-- Main Menu -->
+  <div id="menu" class="menu">
+    <div class="animated-bg">
+      <div class="pyramid-grid"></div>
+      <div class="energy-waves"></div>
+    </div>
+    
+    <div class="menu-content">
+      <!-- Logo + Title on same line -->
+      <div class="header-section">
+        <img src="logo.png" alt="Sphinx Protocol" class="main-logo" onerror="this.style.display='none';">
+        
+        <div class="title-container">
+          <h1 class="title">
+            <span class="sphinx-text">SPHINX</span>
+            <span class="protocol-text">PROTOCOL</span>
+          </h1>
+          <p class="tagline">⚡ Powering Profits • Fueling Futures ⚡</p>
+        </div>
+      </div>
+      
+      <p class="subtitle">
+        <span class="glitch" data-text="DECODE THE ANCIENT MYSTERIES">DECODE THE ANCIENT MYSTERIES</span>
+      </p>
+      
+      <!-- 5 Images Per Row Gallery -->
+      <div class="gallery">
+        <div class="gallery-item" data-index="0">
+          <img src="images/1.jpg" alt="Puzzle 1" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="1">
+          <img src="images/2.jpg" alt="Puzzle 2" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="2">
+          <img src="images/3.jpg" alt="Puzzle 3" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="3">
+          <img src="images/4.jpg" alt="Puzzle 4" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="4">
+          <img src="images/5.jpg" alt="Puzzle 5" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="5">
+          <img src="images/6.jpg" alt="Puzzle 6" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="6">
+          <img src="images/7.jpg" alt="Puzzle 7" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="7">
+          <img src="images/8.jpg" alt="Puzzle 8" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="8">
+          <img src="images/9.jpg" alt="Puzzle 9" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+        <div class="gallery-item" data-index="9">
+          <img src="images/10.jpg" alt="Puzzle 10" class="gallery-img">
+          <div class="gallery-overlay">
+            <span class="play-icon">▶</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="game" class="game hidden">
+    <canvas id="game-particle-canvas" class="game-particle-canvas"></canvas>
+    <div id="game-bg-effects" class="game-bg-effects"></div>
+    
+    <div class="game-header">
+      <h2 id="puzzle-title">
+        <span class="hieroglyph-icon">𓋹</span> 
+        ANCIENT CIPHER 
+        <span class="hieroglyph-icon">𓋹</span>
+      </h2>
+      <div class="timer-moves">
+        <div class="stat-box timer-box">
+          <div class="stat-icon-wrapper">
+            <span class="stat-icon">⏱️</span>
+            <div class="icon-pulse"></div>
+          </div>
+          <div class="stat-content">
+            <span class="label">TIME</span>
+            <span id="timer" class="stat-value">0s</span>
+          </div>
+        </div>
+        <div class="stat-box moves-box">
+          <div class="stat-icon-wrapper">
+            <span class="stat-icon">🎯</span>
+            <div class="icon-pulse"></div>
+          </div>
+          <div class="stat-content">
+            <span class="label">MOVES</span>
+            <span id="moves" class="stat-value">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="puzzle-container">
+      <div class="puzzle-frame">
+        <div class="corner-decoration tl"></div>
+        <div class="corner-decoration tr"></div>
+        <div class="corner-decoration bl"></div>
+        <div class="corner-decoration br"></div>
+        <div id="puzzle" class="puzzle-grid"></div>
+        <div class="frame-glow"></div>
+      </div>
+    </div>
+
+    <div class="game-buttons">
+      <button id="shuffle-btn" class="btn btn-cyan">
+        <span class="btn-shine"></span>
+        <span class="btn-icon">🔄</span>
+        <span class="btn-text">SHUFFLE</span>
+      </button>
+      <button id="back-btn" class="btn btn-danger">
+        <span class="btn-shine"></span>
+        <span class="btn-icon">←</span>
+        <span class="btn-text">BACK</span>
+      </button>
+    </div>
+<!-- Replace the entire win-message div with this: -->
+<div id="win-message" class="win-message hidden">
+    <div class="win-backdrop"></div>
+    <div class="win-content">
+      <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
+      
+      <div class="sphinx-celebration">
+        <div class="sphinx-icon-large">𓃭</div>
+        <div class="celebration-rays"></div>
+      </div>
+      
+      <h2 class="win-title">
+        <span class="glitch-win" data-text="PUZZLE SOLVED!">PUZZLE SOLVED!</span>
+      </h2>
+      
+      <div class="win-stats">
+        <div class="win-stat">
+          <div class="stat-circle">
+            <span class="stat-icon-win">⏱️</span>
+          </div>
+          <span class="win-label">Time</span>
+          <span id="final-time" class="win-value">0s</span>
+        </div>
+        <div class="win-divider">
+          <span class="divider-icon">⚡</span>
+        </div>
+        <div class="win-stat">
+          <div class="stat-circle">
+            <span class="stat-icon-win">🎯</span>
+          </div>
+          <span class="win-label">Moves</span>
+          <span id="final-moves" class="win-value">0</span>
+        </div>
+      </div>
+      
+      <button onclick="backToMenu()" class="btn btn-cyan btn-large">
+        <span class="btn-shine"></span>
+        <span class="btn-text">PLAY AGAIN</span>
+      </button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
